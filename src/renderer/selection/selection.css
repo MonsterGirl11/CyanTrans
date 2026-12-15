@@ -1,0 +1,141 @@
+:root {
+  color-scheme: dark;
+  --mint: #34d399;
+  --cyan: #22d3ee;
+  --ink: #e7fdf6;
+  --muted: #8aa9a1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent !important;
+  font-family: "Microsoft YaHei UI", "Segoe UI", sans-serif;
+  user-select: none;
+}
+
+.selection-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Round "译" trigger. */
+.selection-trigger {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid rgba(34, 211, 238, 0.55);
+  border-radius: 50%;
+  color: #d9fdff;
+  background: radial-gradient(circle at 32% 28%, rgba(34, 211, 238, 0.95), rgba(6, 78, 99, 0.92) 62%, rgba(4, 34, 45, 0.96));
+  box-shadow:
+    0 0 0 1px rgba(34, 211, 238, 0.18),
+    0 6px 18px rgba(2, 8, 23, 0.45),
+    0 0 18px rgba(34, 211, 238, 0.4);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.selection-trigger:hover {
+  transform: scale(1.08);
+}
+
+/* Minimal one-line translucent bubble. */
+.selection-bubble {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: max-content;
+  max-width: 336px;
+  min-height: 38px;
+  padding: 7px 8px 7px 10px;
+  border: 1px solid rgba(34, 211, 238, 0.28);
+  border-radius: 12px;
+  background: rgba(8, 17, 29, 0.82);
+  box-shadow:
+    0 10px 26px rgba(2, 8, 23, 0.5),
+    0 0 16px rgba(34, 211, 238, 0.16);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  transform: translateY(4px) scale(0.97);
+  transition:
+    opacity 180ms ease,
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.selection-root[data-state="loading"] .selection-bubble,
+.selection-root[data-state="result"] .selection-bubble,
+.selection-root[data-state="error"] .selection-bubble {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.bubble-spark {
+  flex: 0 0 auto;
+  color: #67e8f9;
+  font-size: 11px;
+  filter: drop-shadow(0 0 5px rgba(34, 211, 238, 0.8));
+}
+
+.bubble-text {
+  flex: 1 1 auto;
+  margin: 0;
+  overflow: hidden;
+  color: #eafcff;
+  font-size: 12px;
+  line-height: 1.5;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 236px;
+}
+
+.bubble-expand {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  color: #9bd8e6;
+  background: rgba(34, 211, 238, 0.1);
+  cursor: pointer;
+  transition: background 160ms ease, color 160ms ease;
+}
+
+.bubble-expand:hover {
+  color: #ffffff;
+  background: rgba(34, 211, 238, 0.26);
+}
+
+.bubble-expand svg {
+  width: 11px;
+  height: 11px;
+  fill: currentColor;
+}
+
+.bubble-error {
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 143, 151, 0.3);
+  border-radius: 10px;
+  color: #ffc9cd;
+  background: rgba(35, 14, 20, 0.9);
+  font-size: 11px;
+  line-height: 1.5;
+  white-space: nowrap;
+  max-width: 336px;
+}

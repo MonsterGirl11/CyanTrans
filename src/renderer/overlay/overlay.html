@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:;"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>青译</title>
+    <link rel="stylesheet" href="overlay.css" />
+  </head>
+  <body>
+    <main
+      class="overlay-root"
+      id="overlay-root"
+      data-menu="closed"
+      data-screen="primary"
+      data-state="idle"
+    >
+      <div class="backdrop" id="backdrop" aria-hidden="true"></div>
+
+      <div class="radial-anchor">
+        <section class="menu-disk" id="menu-disk" aria-label="青译快捷菜单" aria-hidden="true">
+          <div class="disk-grain" aria-hidden="true"></div>
+          <div class="disk-ring" aria-hidden="true"></div>
+          <button class="menu-close" id="menu-close" type="button" title="收起圆盘" aria-label="收起圆盘">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m7 7 10 10M17 7 7 17" />
+            </svg>
+          </button>
+
+          <div class="menu-screen primary-screen" id="primary-screen">
+            <button class="menu-item item-speech" type="button" data-action="speech" data-angle="-90">
+              <span class="menu-item-circle">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 10v4M8 7.5v9M11 5v14M14 8.5v7M17 6.5v11M20 10v4" />
+                </svg>
+              </span>
+              <span class="menu-item-label">语音识别</span>
+            </button>
+
+            <button
+              class="menu-item item-text"
+              type="button"
+              data-action="text"
+              data-angle="0"
+              title="文本识别"
+            >
+              <span class="menu-item-circle">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 5h14M12 5v14M8 19h8" />
+                </svg>
+              </span>
+              <span class="menu-item-label">文本识别</span>
+            </button>
+
+            <button
+              class="menu-item item-image"
+              type="button"
+              data-action="image"
+              data-angle="90"
+              title="图片识别"
+            >
+              <span class="menu-item-circle">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="4" y="5" width="16" height="14" rx="2" />
+                  <circle cx="9" cy="10" r="1.4" />
+                  <path d="m5 17 4.5-4 3 2.5 2.6-2.2L20 17" />
+                </svg>
+              </span>
+              <span class="menu-item-label">图片识别</span>
+            </button>
+
+            <button class="menu-item item-settings" type="button" data-action="settings" data-angle="180">
+              <span class="menu-item-circle">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 15.3a3.3 3.3 0 1 0 0-6.6 3.3 3.3 0 0 0 0 6.6Z" />
+                  <path d="M19.4 13a7.7 7.7 0 0 0 .05-2l1.7-1.3-2-3.4-2.05.85a8 8 0 0 0-1.73-1L15.05 4h-4l-.32 2.15a8 8 0 0 0-1.73 1L7 6.3 5 9.7l1.7 1.3a7.7 7.7 0 0 0 0 2L5 14.3l2 3.4 2.05-.85a8 8 0 0 0 1.73 1L11.05 20h4l.32-2.15a8 8 0 0 0 1.73-1l2.05.85 2-3.4-1.75-1.3Z" />
+                </svg>
+              </span>
+              <span class="menu-item-label">设置</span>
+            </button>
+          </div>
+
+          <div class="menu-screen speech-screen" id="speech-screen">
+            <div class="speech-heading">
+              <span class="speech-kicker">VOICE INPUT</span>
+              <h2>语音识别</h2>
+              <p>选择要实时翻译的声音来源</p>
+            </div>
+
+            <div class="speech-choices">
+              <button class="speech-choice choice-mic" type="button" data-source="mic">
+                <span class="speech-choice-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="9" y="3" width="6" height="11" rx="3" />
+                    <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M8.5 21h7" />
+                  </svg>
+                </span>
+                <span class="speech-choice-label">麦克风</span>
+                <span class="speech-choice-hint">默认输入设备</span>
+                <span class="active-source-tag">当前</span>
+              </button>
+
+              <button class="speech-choice choice-system" type="button" data-source="system">
+                <span class="speech-choice-icon">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 9v6h4l5 4V5L8 9H4Z" />
+                    <path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" />
+                  </svg>
+                </span>
+                <span class="speech-choice-label">媒体声音</span>
+                <span class="speech-choice-hint">系统正在播放</span>
+                <span class="active-source-tag">当前</span>
+              </button>
+            </div>
+
+            <button class="speech-back" id="speech-back" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6" /></svg>
+              返回
+            </button>
+          </div>
+
+          <button class="menu-speak-toggle" id="menu-speak-toggle" type="button" title="当前：仅字幕（点击朗读译文）">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 9v6h4l5 4V5L8 9H4Z" />
+              <path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" />
+            </svg>
+            <span id="menu-speak-label">仅字幕</span>
+          </button>
+          <p class="menu-hint">外部点击 · 右键 · Esc 收起</p>
+        </section>
+
+        <button class="orb" id="orb" type="button" aria-label="打开青译菜单" aria-expanded="false">
+          <span class="orb-drag-region" aria-hidden="true"></span>
+          <span class="orb-halo" aria-hidden="true"></span>
+          <span class="orb-progress" aria-hidden="true"></span>
+          <span class="orb-core">
+            <span class="orb-bars" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i>
+            </span>
+            <svg class="orb-close" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m7 7 10 10M17 7 7 17" />
+            </svg>
+            <span class="orb-dot" aria-hidden="true"></span>
+          </span>
+
+        </button>
+      </div>
+
+      <section class="subtitle-panel" id="subtitle-panel" aria-label="实时翻译字幕" aria-hidden="true">
+        <div class="panel-top">
+          <span class="panel-state">
+            <span class="panel-dot" id="panel-dot" aria-hidden="true"></span>
+            <span id="panel-state-label">正在连接</span>
+          </span>
+          <span class="panel-source-badge" id="panel-source-badge">媒体声音</span>
+          <span class="panel-engine" id="panel-engine" data-engine="local">Cyan 智能引擎</span>
+          <span class="panel-agent" id="panel-agent" hidden>✨ Cyan 正在思考…</span>
+          <span class="panel-spacer"></span>
+          <button
+            class="panel-icon-button panel-speak-button"
+            id="panel-speak"
+            type="button"
+            title="当前：仅字幕（点击朗读译文）"
+            aria-label="切换译文朗读"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 9v6h4l5 4V5L8 9H4Z" />
+              <path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" />
+            </svg>
+          </button>
+          <button
+            class="panel-icon-button panel-mode-button"
+            id="panel-mode"
+            type="button"
+            title="字幕模式：原文 + 译文（点击切换）"
+            aria-label="切换字幕显示模式"
+          >
+            <span id="panel-mode-label">双</span>
+          </button>
+          <button
+            class="panel-icon-button panel-cinema-button"
+            id="panel-cinema"
+            type="button"
+            title="沉浸式观影：只显示纯字幕条（Esc 退出）"
+            aria-label="沉浸式观影"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 8.5h18M7 5v14M17 5v14"/></svg>
+          </button>
+          <button
+            class="panel-icon-button"
+            id="panel-collapse"
+            type="button"
+            title="折叠字幕"
+            aria-label="折叠字幕"
+            aria-expanded="true"
+          >
+            <svg class="collapse-glyph" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m7 10 5 5 5-5" />
+            </svg>
+          </button>
+          <button class="panel-icon-button" id="panel-settings" type="button" title="设置" aria-label="打开设置">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 15.3a3.3 3.3 0 1 0 0-6.6 3.3 3.3 0 0 0 0 6.6Z" />
+              <path d="M19.4 13a7.7 7.7 0 0 0 .05-2l1.7-1.3-2-3.4-2.05.85a8 8 0 0 0-1.73-1L15.05 4h-4l-.32 2.15a8 8 0 0 0-1.73 1L7 6.3 5 9.7l1.7 1.3a7.7 7.7 0 0 0 0 2L5 14.3l2 3.4 2.05-.85a8 8 0 0 0 1.73 1L11.05 20h4l.32-2.15a8 8 0 0 0 1.73-1l2.05.85 2-3.4-1.75-1.3Z" />
+            </svg>
+          </button>
+          <button class="panel-icon-button panel-stop" id="panel-stop" type="button" title="停止识别" aria-label="停止识别">
+            <svg class="stop-glyph" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="7" y="7" width="10" height="10" rx="1.5" />
+            </svg>
+            <svg class="play-glyph" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 5.6c0-.8.9-1.3 1.6-.9l9.1 6.4c.6.4.6 1.4 0 1.8l-9.1 6.4c-.7.4-1.6-.1-1.6-.9V5.6Z" />
+            </svg>
+            <span class="panel-stop-label" id="panel-stop-label">停止</span>
+          </button>
+        </div>
+
+        <div class="panel-body">
+          <div class="panel-history" id="panel-history" aria-label="上文"></div>
+          <div class="panel-loader" id="panel-loader" hidden aria-live="polite">
+            <span class="panel-loader-track"><span class="panel-loader-bar"></span></span>
+            <span class="panel-loader-label" id="panel-loader-label">Cyan 正在思考…</span>
+          </div>
+          <p class="panel-source-text" id="panel-source-line"></p>
+          <p class="panel-translation" id="panel-translation"></p>
+          <div class="panel-explain-row" id="panel-explain-row" hidden>
+            <button class="panel-explain" id="panel-explain" type="button" title="让 Cyan 解释一下" aria-label="让 Cyan 解释一下">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6c.7 4.1 2.4 5.8 6.5 6.5-4.1.7-5.8 2.4-6.5 6.5-.7-4.1-2.4-5.8-6.5-6.5 4.1-.7 5.8-2.4 6.5-6.5Z"/><circle cx="19" cy="17.5" r="1.6"/></svg>
+              <span>让 Cyan 解释一下</span>
+            </button>
+          </div>
+          <div class="panel-explanation" id="panel-explanation" hidden></div>
+          <p class="panel-placeholder" id="panel-placeholder">正在准备音频与翻译…</p>
+          <p class="panel-error" id="panel-error-text" hidden></p>
+          <div class="panel-actions" id="panel-actions" hidden>
+            <button class="panel-action primary" id="panel-retry" type="button">重试</button>
+            <button class="panel-action" id="panel-switch" type="button">切换来源</button>
+            <button class="panel-action" id="panel-open-settings" type="button">打开设置</button>
+          </div>
+        </div>
+
+        <div class="panel-bottom">
+          <span class="mini-level" id="mini-level" aria-hidden="true">
+            <i></i><i></i><i></i><i></i>
+          </span>
+          <span class="panel-target" id="panel-target">简体中文</span>
+          <span class="panel-spacer"></span>
+          <span class="panel-tip" id="panel-tip">圆标菜单可切换来源</span>
+          <span class="panel-timer" id="panel-timer">00:00</span>
+        </div>
+        <span
+          class="panel-resize-handle"
+          id="panel-resize-handle"
+          role="separator"
+          aria-orientation="vertical"
+          aria-label="调整字幕宽度"
+          tabindex="-1"
+        ></span>
+      </section>
+
+      <section class="tool-panel" id="tool-panel" aria-label="文本与图片识别" aria-hidden="true" hidden>
+        <header class="tool-header" id="tool-header">
+          <div>
+            <span class="tool-kicker" id="tool-kicker">TEXT</span>
+            <h2 id="tool-title">文本翻译</h2>
+          </div>
+          <div class="tool-header-actions">
+            <button class="tool-explain" id="tool-explain" type="button" title="让 Cyan 解释这段文本" aria-label="让 Cyan 解释这段文本">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6c.7 4.1 2.4 5.8 6.5 6.5-4.1.7-5.8 2.4-6.5 6.5-.7-4.1-2.4-5.8-6.5-6.5 4.1-.7 5.8-2.4 6.5-6.5Z"/><circle cx="19" cy="17.5" r="1.6"/></svg>
+              <span>解释</span>
+            </button>
+            <button class="tool-close" id="tool-close" type="button" aria-label="关闭工具面板">×</button>
+          </div>
+        </header>
+        <div class="tool-content">
+          <div id="tool-text-view">
+            <div class="tool-textarea-wrap">
+              <span class="tool-ai-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 2.6c.7 4.1 2.4 5.8 6.5 6.5-4.1.7-5.8 2.4-6.5 6.5-.7-4.1-2.4-5.8-6.5-6.5 4.1-.7 5.8-2.4 6.5-6.5Z"/><circle cx="19" cy="17.5" r="1.6"/></svg>
+              </span>
+              <textarea id="tool-text-input" class="tool-textarea" rows="4" maxlength="20000" placeholder="输入或粘贴需要翻译的文字…"></textarea>
+            </div>
+            <div class="tool-actions">
+              <button class="tool-primary" id="tool-translate" type="button">
+                <span class="tool-spinner" aria-hidden="true"></span>
+                <span class="tool-primary-label">翻译</span>
+              </button>
+              <button class="tool-secondary tool-clear-ghost" id="tool-clear" type="button">清空</button>
+              <button class="tool-secondary tool-share" id="tool-share" type="button" title="生成分享卡片" aria-label="生成分享卡片" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L7 8m5-5 5 5M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/></svg>
+                <span>分享</span>
+              </button>
+              <span class="tool-shortcut" id="tool-text-status"></span>
+              <span class="tool-shortcut-hint" aria-hidden="true">Ctrl+Enter 翻译</span>
+            </div>
+            <div class="tool-output" id="tool-text-output" hidden>
+              <p class="tool-output-label" id="tool-source-label">原文</p>
+              <p class="tool-source" id="tool-source-text"></p>
+              <div class="tool-output-label-row">
+                <p class="tool-output-label" id="tool-translation-label">译文</p>
+                <button class="tool-speak" id="tool-speak" type="button" title="朗读译文" aria-label="朗读译文">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>
+                </button>
+              </div>
+              <p class="tool-translation" id="tool-translation-text"></p>
+            </div>
+            <div class="tool-explanation" id="tool-text-explanation" hidden aria-live="polite"></div>
+            <button class="tool-reply" id="tool-reply" type="button" hidden>✨ 帮我回复</button>
+            <div class="tool-reply-card" id="tool-reply-card" hidden>
+              <div class="tool-reply-tone" id="tool-reply-tone"></div>
+              <div class="tool-reply-list" id="tool-reply-list"></div>
+            </div>
+            <div class="tool-chat" id="tool-chat" hidden>
+              <div class="tool-chat-stream" id="tool-chat-stream"></div>
+              <div class="tool-chat-input-row">
+                <input id="tool-chat-input" class="tool-chat-input" type="text" maxlength="1000" placeholder="追问 Cyan，例如：这句话里为什么用这个词？" />
+                <button class="tool-secondary" id="tool-chat-send" type="button">发送</button>
+              </div>
+            </div>
+            <p class="tool-error" id="tool-text-error" role="alert" hidden></p>
+            <div class="tool-model-actions" id="tool-model-actions" hidden>
+              <button class="tool-secondary" id="tool-model-action" type="button">下载 / 导入 Cyan 核心组件</button>
+            </div>
+          </div>
+
+          <div id="tool-image-view" hidden>
+            <div class="tool-image-layout">
+              <div class="tool-image-left">
+                <div class="tool-image-toolbar">
+                  <button class="tool-secondary tool-image-pill" id="tool-image-pick" type="button">
+                    <span class="tool-spinner" aria-hidden="true"></span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.4"/><path d="m21 15-4.5-4.5L7 20"/></svg>
+                    <span>选择图片</span>
+                  </button>
+                  <button class="tool-secondary tool-image-pill" id="tool-image-paste" type="button">
+                    <span class="tool-spinner" aria-hidden="true"></span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+                    <span>粘贴图片</span>
+                  </button>
+                  <span class="tool-shortcut-badge">Ctrl / Cmd + V</span>
+                </div>
+                <div class="tool-image-preview" id="tool-image-preview" hidden>
+                  <img id="tool-image" alt="待识别图片" />
+                </div>
+                <p class="tool-hint" id="tool-image-hint">选择图片，或复制图片后按 Ctrl+V；单张不超过 5 MB。</p>
+                <p class="tool-image-meta" id="tool-image-meta"></p>
+              </div>
+
+              <div class="tool-image-right">
+                <div class="img-floating-tools" aria-label="结果操作">
+                  <button class="img-tool" id="img-copy-all" type="button" title="一键复制全部译文">📋</button>
+                  <button class="img-tool" id="img-export-word" type="button" title="导出为 Word 文档">📥</button>
+                  <button class="img-tool" id="img-rerun" type="button" title="重新识别（重新 OCR 并让 Cyan 重新翻译）">🔄</button>
+                </div>
+                <div class="tool-image-results" id="tool-image-results">
+                  <div class="img-aligned" id="img-aligned"></div>
+                  <button class="img-expand" id="img-expand" type="button" hidden>展开全部</button>
+                  <section class="img-block img-block-summary" id="tool-image-summary" hidden>
+                    <header class="img-block-head">
+                      <span class="img-block-title">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6c.7 4.1 2.4 5.8 6.5 6.5-4.1.7-5.8 2.4-6.5 6.5-.7-4.1-2.4-5.8-6.5-6.5 4.1-.7 5.8-2.4 6.5-6.5Z"/><circle cx="19" cy="17.5" r="1.6"/></svg>
+                        ✨ Cyan 摘要
+                      </span>
+                      <button class="img-copy" id="img-copy-summary" type="button" title="复制摘要">复制</button>
+                    </header>
+                    <p class="img-block-body" id="tool-image-summary-text"></p>
+                  </section>
+                </div>
+                <p class="tool-error" id="tool-image-error" role="alert" hidden></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <button class="cinema-exit" id="cinema-exit" type="button" hidden>退出观影</button>
+
+      <div class="ui-toast" id="ui-toast" role="status" hidden></div>
+    </main>
+    <script src="overlay.js"></script>
+  </body>
+</html>
+
+
+
+
+
+
+
+
+
+

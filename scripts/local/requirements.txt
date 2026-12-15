@@ -1,0 +1,5 @@
+# Offline speech recognition runtime for CyanTrans local mode.
+# Installed into fuyi/.venv by scripts/local/setup-local.ps1.
+# The app itself never pip-installs and never downloads weights automatically.
+openai-whisper==20250625
+numpy>=2.0

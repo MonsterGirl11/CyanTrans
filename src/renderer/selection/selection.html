@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>青译划词</title>
+    <link rel="stylesheet" href="./selection.css" />
+  </head>
+  <body>
+    <div class="selection-root" id="selection-root" data-state="button">
+      <button class="selection-trigger" id="selection-trigger" type="button" title="翻译选中的文字" aria-label="翻译选中的文字">
+        <span>译</span>
+      </button>
+
+      <section class="selection-bubble" id="selection-bubble" hidden aria-live="polite">
+        <span class="bubble-spark" aria-hidden="true">✦</span>
+        <p class="bubble-text" id="bubble-text"></p>
+        <button class="bubble-expand" id="bubble-expand" type="button" title="展开完整翻译面板" aria-label="展开完整翻译面板">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 4v3H6v3H3v3h3v3h3v3h3v-3h3V10h3V7h-3V4H9Z" />
+            <path d="M15 4h5v5M20 4l-6 6" />
+          </svg>
+        </button>
+      </section>
+
+      <p class="bubble-error" id="bubble-error" role="alert" hidden></p>
+    </div>
+    <script src="./selection.js"></script>
+  </body>
+</html>
