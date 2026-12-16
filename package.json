@@ -1,0 +1,134 @@
+{
+  "name": "cyantrans",
+  "productName": "青译 CyanTrans",
+  "version": "0.1.0-alpha.1",
+  "description": "青译 CyanTrans — desktop real-time speech and media translation subtitles",
+  "author": "CyanTrans",
+  "main": "src/main/main.cjs",
+  "type": "commonjs",
+  "private": true,
+  "scripts": {
+    "build:win": "electron-builder --win dir --x64",
+    "dist:win": "electron-builder --win nsis --x64",
+    "start": "node scripts/launch.cjs",
+    "dev": "node scripts/launch.cjs",
+    "stage1:smoke": "node scripts/launch.cjs --smoke=stage1 --no-sandbox --disable-gpu",
+    "stage2:smoke": "node scripts/launch.cjs --smoke=stage2 --no-sandbox --disable-gpu",
+    "stage3:smoke": "node scripts/launch.cjs --smoke=stage3 --no-sandbox --disable-gpu",
+    "check": "node scripts/check-syntax.cjs",
+    "test": "node tests/run.cjs"
+  },
+  "dependencies": {
+    "@fugood/node-whisper-win32-x64": "^1.2.0-rc.3",
+    "@fugood/whisper.node": "^1.2.0-rc.3",
+    "@tesseract.js-data/chi_sim": "^1.0.0",
+    "@tesseract.js-data/eng": "^1.0.0",
+    "node-llama-cpp": "^3.22.4",
+    "qrcode": "^1.5.4",
+    "tesseract.js": "^7.0.0",
+    "uiohook-napi": "^1.5.5",
+    "ws": "^8.18.3"
+  },
+  "devDependencies": {
+    "electron": "45.5.0",
+    "electron-builder": "^26.18.0",
+    "png-to-ico": "^3.0.2",
+    "rcedit": "^5.0.2",
+    "sharp": "^0.35.6"
+  },
+  "optionalDependencies": {
+    "loopback-capture": "^5.0.0"
+  },
+  "build": {
+    "appId": "com.cyantrans.app",
+    "productName": "青译 CyanTrans",
+    "copyright": "Copyright © 2026 CyanTrans",
+    "icon": "build/icon.ico",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "scripts/local/**/*",
+      "package.json",
+      "!**/*.map",
+      "!**/*.dylib",
+      "!**/*.so",
+      "!**/*.a",
+      "!node_modules/@node-llama-cpp/win-arm64/**",
+      "!node_modules/node-llama-cpp/llama/gitRelease.bundle",
+      "!node_modules/node-llama-cpp/llama/cmake/**",
+      "!node_modules/node-llama-cpp/llama/toolchains/**",
+      "!node_modules/node-llama-cpp/llama/xpack/**",
+      "!node_modules/@fugood/node-whisper-linux-*/**",
+      "!node_modules/@fugood/node-whisper-darwin-*/**",
+      "!node_modules/@fugood/node-whisper-win32-arm64*/**",
+      "!node_modules/@fugood/node-whisper-win32-x64-cuda/**",
+      "!node_modules/@fugood/node-whisper-win32-x64-vulkan/**",
+      "!node_modules/@fugood/node-whisper-wasm/**"
+    ],
+    "compression": "maximum",
+    "asar": true,
+    "npmRebuild": false,
+    "win": {
+      "icon": "build/icon.ico",
+      "executableName": "CyanTrans",
+      "artifactName": "CyanTrans-Setup-${version}.${ext}",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signExecutable": false
+    },
+    "mac": {
+      "icon": "build/icon.icns"
+    },
+    "linux": {
+      "icon": "build/icon.png"
+    },
+    "extraResources": [
+      {
+        "from": "bin/local-worker",
+        "to": "bin/local-worker",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "bin/cyantrans.ps1",
+        "to": "bin/cyantrans.ps1"
+      },
+      {
+        "from": "bin/cyantrans.cmd",
+        "to": "bin/cyantrans.cmd"
+      }
+    ],
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "青译 CyanTrans",
+      "uninstallDisplayName": "青译 CyanTrans",
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true
+    },
+    "electronDist": "node_modules/electron/dist",
+    "electronLanguages": [
+      "zh-CN",
+      "en-US"
+    ],
+    "asarUnpack": [
+      "**/*.node"
+    ],
+    "artifactName": "CyanTrans-Setup-${version}.${ext}"
+  },
+  "license": "MIT"
+}
